@@ -12,7 +12,13 @@ const sections = [
     href: "/off-grid-power",
     title: "Off-Grid Power",
     description: "Solar, battery, and generator systems sized for yurt living.",
-    status: "Coming soon",
+    status: "Live",
+  },
+  {
+    href: "/yurt-construction",
+    title: "Yurt Construction",
+    description: "Design, materials, DIY build process, and commercial sources for the modern off-grid yurt.",
+    status: "Live",
   },
   {
     href: "/general",

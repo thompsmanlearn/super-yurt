@@ -1,0 +1,228 @@
+/* Scoped styles for Super Yurt field guide pages.
+   All selectors prefixed with .yurt-construction to avoid polluting Tailwind. */
+
+.yurt-construction {
+  --bark:    #5c3820;
+  --wood:    #8b5e3c;
+  --straw:   #c9a96e;
+  --cream:   #f7f2ea;
+  --felt:    #d4c5a9;
+  --canvas:  #e8dfc8;
+  --moss:    #5a7a4a;
+  --sky:     #7aadcc;
+  --ink:     #1e1208;
+  --rust:    #b84a28;
+  --sand:    #ddd0b0;
+  --shadow:  rgba(30,18,8,0.08);
+  font-family: 'Georgia', serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 16px;
+}
+
+.yurt-construction * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── COVER ── */
+.yurt-construction .cover {
+  background: var(--bark);
+  color: var(--cream);
+  padding: 80px 64px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.yurt-construction .cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 40%, rgba(139,94,60,0.4) 0%, transparent 70%);
+}
+.yurt-construction .cover-tag {
+  font-family: 'Courier New', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--straw); margin-bottom: 20px; position: relative;
+}
+.yurt-construction .cover h1 {
+  font-size: 52px; font-weight: normal; line-height: 1.1;
+  max-width: 680px; margin-bottom: 18px; position: relative;
+}
+.yurt-construction .cover h1 em { font-style: italic; color: var(--straw); }
+.yurt-construction .cover-sub {
+  font-style: italic; font-size: 18px;
+  color: rgba(247,242,234,0.65); max-width: 560px;
+  margin-bottom: 44px; position: relative;
+}
+.yurt-construction .cover-pills { display: flex; gap: 10px; flex-wrap: wrap; position: relative; }
+.yurt-construction .pill {
+  padding: 5px 14px; border-radius: 20px; border: 1px solid var(--straw);
+  font-family: 'Courier New', monospace; font-size: 11px;
+  color: var(--straw); letter-spacing: 1px;
+}
+
+/* ── NAV / TOC ── */
+.yurt-construction .toc {
+  background: var(--bark);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 36px 64px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 32px;
+}
+.yurt-construction .toc-head {
+  grid-column: 1/-1;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--straw);
+  margin-bottom: 12px;
+}
+.yurt-construction .toc a {
+  display: block; padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  color: rgba(247,242,234,0.75); text-decoration: none;
+  font-size: 14px; transition: color .2s;
+}
+.yurt-construction .toc a:hover { color: var(--straw); }
+.yurt-construction .toc a span { color: var(--straw); font-family: 'Courier New', monospace; font-size: 11px; margin-right: 10px; }
+
+/* ── CONTENT WRAPPER ── */
+.yurt-construction .wrap { max-width: 960px; margin: 0 auto; padding: 0 48px 100px; }
+
+/* ── SECTIONS ── */
+.yurt-construction .section { padding: 60px 0 40px; border-bottom: 1px solid var(--shadow); }
+.yurt-construction .section:last-child { border-bottom: none; }
+.yurt-construction .section-tag {
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--wood);
+  margin-bottom: 10px;
+}
+.yurt-construction h2 {
+  font-size: 34px; font-weight: normal; color: var(--bark);
+  margin-bottom: 18px; line-height: 1.15;
+}
+.yurt-construction h3 {
+  font-size: 21px; font-weight: normal; color: var(--wood);
+  margin: 32px 0 10px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--straw);
+}
+.yurt-construction h4 {
+  font-size: 13px; font-weight: bold; letter-spacing: 1px;
+  text-transform: uppercase; font-family: 'Courier New', monospace;
+  color: var(--bark); margin: 22px 0 8px;
+}
+.yurt-construction p { margin-bottom: 14px; }
+.yurt-construction .lead { font-size: 19px; font-style: italic; color: var(--wood); margin-bottom: 24px; }
+.yurt-construction strong { color: var(--bark); }
+
+/* ── TABLES ── */
+.yurt-construction table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13.5px; }
+.yurt-construction th {
+  background: var(--bark); color: var(--cream);
+  padding: 9px 13px; text-align: left;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.yurt-construction td { padding: 9px 13px; border-bottom: 1px solid var(--shadow); vertical-align: top; }
+.yurt-construction tr:nth-child(even) td { background: rgba(201,169,110,0.1); }
+
+/* ── CALLOUTS ── */
+.yurt-construction .callout {
+  background: rgba(201,169,110,0.15); border-left: 4px solid var(--straw);
+  padding: 16px 20px; margin: 22px 0; border-radius: 0 6px 6px 0; font-size: 15px;
+}
+.yurt-construction .callout strong {
+  display: block; font-family: 'Courier New', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--wood); margin-bottom: 6px;
+}
+
+/* ── DIAGRAM WRAPPERS ── */
+.yurt-construction .diagram {
+  background: white; border: 1px solid var(--sand);
+  border-radius: 8px; padding: 28px; margin: 28px 0;
+  overflow-x: auto;
+}
+.yurt-construction .diagram-title {
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--wood); margin-bottom: 18px; text-align: center;
+}
+
+/* ── COMPONENT CARDS ── */
+.yurt-construction .component-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.yurt-construction .comp-card {
+  background: white; border: 1px solid var(--sand); border-radius: 6px; padding: 18px;
+}
+.yurt-construction .comp-card h4 { margin-top: 0; }
+.yurt-construction .comp-card ul { padding-left: 18px; font-size: 13.5px; }
+.yurt-construction .comp-card li { margin-bottom: 4px; }
+
+/* ── PHASE STEPS ── */
+.yurt-construction .phases { counter-reset: phase; margin: 20px 0; }
+.yurt-construction .phase {
+  display: grid; grid-template-columns: 48px 1fr;
+  gap: 0 16px; margin-bottom: 28px; align-items: start;
+}
+.yurt-construction .phase-num {
+  counter-increment: phase;
+  background: var(--bark); color: var(--cream);
+  border-radius: 50%; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Courier New', monospace; font-size: 13px;
+  flex-shrink: 0; margin-top: 2px;
+}
+.yurt-construction .phase-body h4 { margin-top: 0; color: var(--bark); }
+.yurt-construction .phase-body p { font-size: 15px; margin-bottom: 6px; }
+.yurt-construction .phase-body ul { font-size: 14px; padding-left: 18px; }
+.yurt-construction .phase-body li { margin-bottom: 3px; }
+
+/* ── MANUFACTURER CARDS ── */
+.yurt-construction .mfr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+.yurt-construction .mfr-card {
+  background: white; border: 1px solid var(--sand); border-radius: 6px; padding: 18px;
+}
+.yurt-construction .mfr-card h4 { color: var(--bark); margin-top: 0; font-size: 14px; }
+.yurt-construction .mfr-card .mfr-url { font-family: 'Courier New', monospace; font-size: 12px; color: var(--sky); }
+.yurt-construction .mfr-card p { font-size: 13px; color: #555; margin: 6px 0 0; line-height: 1.5; }
+.yurt-construction .mfr-meta { font-family: 'Courier New', monospace; font-size: 11px; color: var(--wood); margin-top: 8px; }
+.yurt-construction .mfr-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  background: var(--bark); color: var(--cream); margin-right: 4px; margin-top: 6px;
+}
+
+/* ── RESOURCE LIST ── */
+.yurt-construction .resource-list { margin: 20px 0; }
+.yurt-construction .resource {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 0 20px; padding: 14px 0; border-bottom: 1px solid var(--shadow);
+  font-size: 14px;
+}
+.yurt-construction .resource:last-child { border-bottom: none; }
+.yurt-construction .resource-name { font-weight: bold; color: var(--bark); }
+.yurt-construction .resource-url { font-family: 'Courier New', monospace; font-size: 12px; color: var(--sky); }
+
+/* ── COST SUMMARY ── */
+.yurt-construction .cost-row {
+  display: grid; grid-template-columns: 100px 1fr 1fr 1fr 1fr 130px;
+  gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--shadow); font-size: 14px;
+}
+.yurt-construction .cost-row.head {
+  background: var(--bark); color: var(--cream); padding: 8px 12px;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 4px 4px 0 0;
+  border-bottom: none; margin-bottom: 0;
+}
+.yurt-construction .cost-total {
+  background: var(--bark); color: var(--cream);
+  padding: 14px 12px; border-radius: 0 0 4px 4px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 15px;
+}
+.yurt-construction .cost-total span:last-child { font-family: 'Courier New', monospace; font-size: 18px; color: var(--straw); }
+
+@media (max-width: 640px) {
+  .yurt-construction .cover { padding: 44px 24px; }
+  .yurt-construction .cover h1 { font-size: 32px; }
+  .yurt-construction .toc { padding: 24px; grid-template-columns: 1fr; }
+  .yurt-construction .wrap { padding: 0 20px 60px; }
+  .yurt-construction .component-grid { grid-template-columns: 1fr; }
+  .yurt-construction .resource { grid-template-columns: 1fr; }
+  .yurt-construction .cost-row { grid-template-columns: 1fr 1fr; }
+}
