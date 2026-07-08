@@ -1,0 +1,351 @@
+/* Scoped styles for Super Yurt field guide pages.
+   All selectors prefixed with .waste-water to avoid polluting Tailwind. */
+
+.waste-water {
+  --earth: #3d2b1f;
+  --bark: #6b4c36;
+  --clay: #a0704a;
+  --straw: #d4b483;
+  --cream: #f5f0e8;
+  --sage: #7a9e7e;
+  --water: #4a8fa8;
+  --water-light: #a8d4e0;
+  --moss: #4e6b4e;
+  --sky: #e8f4f8;
+  --rust: #c0603a;
+  --ink: #1a1208;
+  font-family: 'Georgia', serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.waste-water * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.waste-water .cover {
+  background: var(--earth);
+  color: var(--cream);
+  padding: 80px 60px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.waste-water .cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.02) 40px,
+    rgba(255,255,255,0.02) 41px
+  );
+}
+
+.waste-water .cover-label {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--straw);
+  margin-bottom: 24px;
+}
+
+.waste-water .cover h1 {
+  font-size: 48px;
+  font-weight: normal;
+  line-height: 1.15;
+  color: var(--cream);
+  max-width: 700px;
+  margin-bottom: 20px;
+}
+
+.waste-water .cover h1 em {
+  font-style: italic;
+  color: var(--straw);
+}
+
+.waste-water .cover-sub {
+  font-size: 18px;
+  color: var(--straw);
+  max-width: 580px;
+  margin-bottom: 48px;
+  font-style: italic;
+}
+
+.waste-water .cover-meta {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: rgba(245,240,232,0.5);
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(245,240,232,0.15);
+  padding-top: 20px;
+}
+
+.waste-water .toc {
+  background: var(--earth);
+  color: var(--cream);
+  padding: 40px 60px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.waste-water .toc h2 {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--straw);
+  margin-bottom: 20px;
+  font-family: 'Courier New', monospace;
+}
+
+.waste-water .toc ol {
+  list-style: none;
+  columns: 2;
+  gap: 40px;
+}
+
+.waste-water .toc li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 14px;
+  color: rgba(245,240,232,0.8);
+}
+
+.waste-water .toc li span {
+  color: var(--straw);
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  margin-right: 12px;
+}
+
+.waste-water .content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+.waste-water .section {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid rgba(61,43,31,0.1);
+}
+
+.waste-water .section:last-child { border-bottom: none; }
+
+.waste-water .section-label {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 12px;
+}
+
+.waste-water h2 {
+  font-size: 32px;
+  font-weight: normal;
+  color: var(--earth);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.waste-water h3 {
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--bark);
+  margin: 32px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--straw);
+}
+
+.waste-water h4 {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--earth);
+  margin: 24px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Courier New', monospace;
+}
+
+.waste-water p { margin-bottom: 16px; }
+
+.waste-water .lead {
+  font-size: 19px;
+  color: var(--bark);
+  font-style: italic;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.waste-water table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 14px;
+}
+
+.waste-water th {
+  background: var(--earth);
+  color: var(--cream);
+  padding: 10px 14px;
+  text-align: left;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.waste-water td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(61,43,31,0.1);
+  vertical-align: top;
+}
+
+.waste-water tr:nth-child(even) td { background: rgba(212,180,131,0.12); }
+
+.waste-water .callout {
+  background: var(--sky);
+  border-left: 4px solid var(--water);
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.waste-water .callout.warning {
+  background: #fef6ec;
+  border-left-color: var(--rust);
+}
+
+.waste-water .callout.green {
+  background: #f0f5f0;
+  border-left-color: var(--sage);
+}
+
+.waste-water .callout strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 8px;
+  color: var(--water);
+}
+
+.waste-water .callout.warning strong { color: var(--rust); }
+.waste-water .callout.green strong { color: var(--moss); }
+
+.waste-water .diagram-wrap {
+  background: white;
+  border: 1px solid rgba(61,43,31,0.15);
+  border-radius: 8px;
+  padding: 32px;
+  margin: 32px 0;
+  overflow-x: auto;
+}
+
+.waste-water .diagram-title {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.waste-water .source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.waste-water .source-card {
+  background: white;
+  border: 1px solid rgba(61,43,31,0.12);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.waste-water .source-card h5 {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--earth);
+  margin-bottom: 6px;
+}
+
+.waste-water .source-card p {
+  font-size: 13px;
+  color: var(--bark);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.waste-water .source-card a {
+  color: var(--water);
+  text-decoration: none;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+}
+
+.waste-water .cost-total {
+  background: var(--earth);
+  color: var(--cream);
+  padding: 20px 24px;
+  border-radius: 6px;
+  margin: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.waste-water .cost-total span:first-child {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--straw);
+}
+
+.waste-water .cost-total span:last-child {
+  font-size: 24px;
+  color: var(--cream);
+}
+
+.waste-water ul.checklist {
+  list-style: none;
+  margin: 16px 0;
+}
+
+.waste-water ul.checklist li {
+  padding: 6px 0 6px 28px;
+  position: relative;
+  border-bottom: 1px solid rgba(61,43,31,0.07);
+  font-size: 15px;
+}
+
+.waste-water ul.checklist li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--clay);
+  font-family: 'Courier New', monospace;
+}
+
+.waste-water .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 24px 0;
+}
+
+@media (max-width: 640px) {
+  .waste-water .cover { padding: 40px 24px; }
+  .waste-water .cover h1 { font-size: 32px; }
+  .waste-water .toc { padding: 30px 24px; }
+  .waste-water .toc ol { columns: 1; }
+  .waste-water .content { padding: 0 20px 60px; }
+  .waste-water .two-col { grid-template-columns: 1fr; }
+}

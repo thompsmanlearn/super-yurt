@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --earth: #3d2b1f;
+  --bark: #6b4c36;
+  --clay: #a0704a;
+  --straw: #d4b483;
+  --cream: #f5f0e8;
+  --sage: #7a9e7e;
+}
+
+body {
+  background: var(--cream);
+  color: var(--earth);
+}
