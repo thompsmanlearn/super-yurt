@@ -1,0 +1,319 @@
+/* Scoped styles for Super Yurt field guide pages.
+   All selectors prefixed with .off-grid-power to avoid polluting Tailwind. */
+
+.off-grid-power {
+  --sun: #e8a020;
+  --sun-light: #fdf3dc;
+  --panel: #1a3a5c;
+  --panel-light: #d0e4f5;
+  --battery: #2d6b35;
+  --battery-light: #d8f0db;
+  --wire: #c0603a;
+  --earth: #2c1f14;
+  --bark: #5c3d26;
+  --cream: #f8f4ee;
+  --ink: #1a1208;
+  --tier1: #4a8fa8;
+  --tier2: #2d7a4a;
+  --tier3: #8b3a8b;
+  --gray: #6b6b6b;
+  font-family: 'Georgia', serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.off-grid-power * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.off-grid-power .cover {
+  background: var(--earth);
+  color: white;
+  padding: 70px 60px 50px;
+  position: relative;
+}
+
+.off-grid-power .cover::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--tier1), var(--tier2), var(--tier3));
+}
+
+.off-grid-power .cover-eyebrow {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--sun);
+  margin-bottom: 20px;
+}
+
+.off-grid-power .cover h1 {
+  font-size: 44px;
+  font-weight: normal;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  max-width: 680px;
+}
+
+.off-grid-power .cover h1 em { font-style: italic; color: var(--sun); }
+
+.off-grid-power .cover-sub {
+  font-style: italic;
+  color: rgba(255,255,255,0.65);
+  font-size: 17px;
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+
+.off-grid-power .tier-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.off-grid-power .badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.off-grid-power .badge-1 { background: var(--tier1); color: white; }
+.off-grid-power .badge-2 { background: var(--tier2); color: white; }
+.off-grid-power .badge-3 { background: var(--tier3); color: white; }
+
+.off-grid-power .content { max-width: 960px; margin: 0 auto; padding: 0 40px 80px; }
+
+.off-grid-power .section {
+  padding: 56px 0 36px;
+  border-bottom: 1px solid rgba(44,31,20,0.1);
+}
+
+.off-grid-power .section:last-child { border-bottom: none; }
+
+.off-grid-power .section-label {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--sun);
+  margin-bottom: 10px;
+}
+
+.off-grid-power h2 {
+  font-size: 30px;
+  font-weight: normal;
+  color: var(--earth);
+  margin-bottom: 18px;
+}
+
+.off-grid-power h3 {
+  font-size: 19px;
+  font-weight: normal;
+  color: var(--bark);
+  margin: 28px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid rgba(232,160,32,0.4);
+}
+
+.off-grid-power p { margin-bottom: 14px; }
+
+.off-grid-power .lead {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--bark);
+  margin-bottom: 24px;
+}
+
+.off-grid-power table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13px;
+}
+
+.off-grid-power th {
+  background: var(--earth);
+  color: white;
+  padding: 9px 12px;
+  text-align: left;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.off-grid-power td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(44,31,20,0.08);
+  vertical-align: top;
+}
+
+.off-grid-power tr:nth-child(even) td { background: rgba(232,160,32,0.06); }
+
+.off-grid-power .tier-header-1 th { background: var(--tier1); }
+.off-grid-power .tier-header-2 th { background: var(--tier2); }
+.off-grid-power .tier-header-3 th { background: var(--tier3); }
+
+.off-grid-power .tier-card {
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 28px 0;
+  border: 1px solid rgba(44,31,20,0.12);
+}
+
+.off-grid-power .tier-card-header {
+  padding: 20px 24px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.off-grid-power .tc1 { background: var(--tier1); }
+.off-grid-power .tc2 { background: var(--tier2); }
+.off-grid-power .tc3 { background: var(--tier3); }
+
+.off-grid-power .tier-card-header h3 {
+  color: white;
+  font-size: 22px;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.off-grid-power .tier-card-header .budget {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  opacity: 0.85;
+  text-align: right;
+}
+
+.off-grid-power .tier-card-body { padding: 24px; background: white; }
+
+.off-grid-power .diagram-wrap {
+  background: #fafafa;
+  border: 1px solid rgba(44,31,20,0.1);
+  border-radius: 6px;
+  padding: 24px;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.off-grid-power .diagram-title {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bark);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.off-grid-power .callout {
+  background: var(--sun-light);
+  border-left: 4px solid var(--sun);
+  padding: 16px 20px;
+  margin: 20px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+}
+
+.off-grid-power .callout strong {
+  display: block;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bark);
+  margin-bottom: 6px;
+}
+
+.off-grid-power .source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.off-grid-power .source-card {
+  background: white;
+  border: 1px solid rgba(44,31,20,0.1);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.off-grid-power .source-card h5 {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--earth);
+  margin-bottom: 4px;
+}
+
+.off-grid-power .source-card p {
+  font-size: 12px;
+  color: var(--bark);
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.off-grid-power .source-card a {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--tier1);
+  text-decoration: none;
+}
+
+.off-grid-power .cost-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.off-grid-power .cost-card {
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.off-grid-power .cost-card-head {
+  padding: 12px;
+  color: white;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.off-grid-power .cost-card-body {
+  padding: 16px 12px;
+  background: white;
+  border: 1px solid rgba(44,31,20,0.1);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.off-grid-power .cost-range {
+  font-size: 20px;
+  color: var(--earth);
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.off-grid-power .cost-note {
+  font-size: 11px;
+  color: var(--gray);
+  font-family: 'Courier New', monospace;
+}
+
+@media (max-width: 640px) {
+  .off-grid-power .cover { padding: 40px 24px; }
+  .off-grid-power .cover h1 { font-size: 28px; }
+  .off-grid-power .content { padding: 0 20px 60px; }
+  .off-grid-power .cost-summary { grid-template-columns: 1fr; }
+}
