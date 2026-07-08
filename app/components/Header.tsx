@@ -6,6 +6,7 @@ const links = [
   { href: "/fresh-water", label: "Fresh Water" },
   { href: "/off-grid-power", label: "Off-Grid Power" },
   { href: "/yurt-construction", label: "Yurt Construction" },
+  { href: "/yurt-business", label: "Yurt Business" },
   { href: "/general", label: "General" },
 ];
 

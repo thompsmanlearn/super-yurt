@@ -1,0 +1,284 @@
+/* Scoped styles for Super Yurt field guide pages.
+   All selectors prefixed with .yurt-business to avoid polluting Tailwind. */
+
+.yurt-business {
+  --forge:   #1c1a14;
+  --iron:    #3a3528;
+  --bronze:  #7a6030;
+  --gold:    #c9a030;
+  --straw:   #e8cc80;
+  --cream:   #f6f2e8;
+  --offwhite:#fafaf5;
+  --ink:     #1c1a14;
+  --wood:    #8b5e3c;
+  --canvas:  #c8b890;
+  --moss:    #4a6a3a;
+  --sky:     #3a6a8a;
+  --rust:    #a84020;
+  --shadow:  rgba(28,26,20,0.08);
+  font-family: 'Georgia', serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 16px;
+}
+
+.yurt-business * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── COVER ── */
+.yurt-business .cover {
+  background: var(--forge);
+  color: var(--cream);
+  padding: 80px 64px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.yurt-business .cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,160,48,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,160,48,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.yurt-business .cover::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--rust), var(--gold), var(--bronze), var(--moss), var(--sky));
+}
+.yurt-business .cover-tag {
+  font-family: 'Courier New', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; position: relative;
+}
+.yurt-business .cover h1 {
+  font-size: 50px; font-weight: normal; line-height: 1.1;
+  max-width: 720px; margin-bottom: 16px; position: relative;
+}
+.yurt-business .cover h1 em { font-style: italic; color: var(--straw); }
+.yurt-business .cover-sub {
+  font-style: italic; font-size: 18px;
+  color: rgba(246,242,232,0.55);
+  max-width: 580px; margin-bottom: 44px; position: relative;
+}
+.yurt-business .cover-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px; position: relative; max-width: 720px;
+}
+.yurt-business .kpi {
+  border-top: 2px solid var(--gold);
+  padding-top: 12px;
+}
+.yurt-business .kpi-val {
+  font-family: 'Courier New', monospace;
+  font-size: 26px; color: var(--straw); line-height: 1;
+}
+.yurt-business .kpi-label {
+  font-size: 11px; color: rgba(246,242,232,0.5);
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+}
+
+/* ── TOC ── */
+.yurt-business .toc {
+  background: var(--iron);
+  padding: 32px 64px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 4px 28px;
+}
+.yurt-business .toc-head {
+  grid-column: 1/-1;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+}
+.yurt-business .toc a {
+  display: block; padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: rgba(246,242,232,0.65); text-decoration: none;
+  font-size: 13px;
+}
+.yurt-business .toc a:hover { color: var(--straw); }
+.yurt-business .toc a span {
+  color: var(--gold); font-family: 'Courier New', monospace;
+  font-size: 10px; margin-right: 8px;
+}
+
+/* ── LAYOUT ── */
+.yurt-business .wrap { max-width: 980px; margin: 0 auto; padding: 0 48px 100px; }
+
+.yurt-business .section { padding: 58px 0 36px; border-bottom: 1px solid var(--shadow); }
+.yurt-business .section:last-child { border-bottom: none; }
+
+.yurt-business .section-tag {
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--bronze); margin-bottom: 8px;
+}
+
+.yurt-business h2 { font-size: 32px; font-weight: normal; color: var(--forge); margin-bottom: 16px; }
+.yurt-business h3 {
+  font-size: 20px; font-weight: normal; color: var(--iron);
+  margin: 30px 0 10px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--straw);
+}
+.yurt-business h4 {
+  font-size: 12px; font-weight: bold; letter-spacing: 1.5px;
+  text-transform: uppercase; font-family: 'Courier New', monospace;
+  color: var(--iron); margin: 20px 0 8px;
+}
+.yurt-business p { margin-bottom: 14px; }
+.yurt-business .lead { font-size: 19px; font-style: italic; color: var(--iron); margin-bottom: 22px; }
+.yurt-business strong { color: var(--forge); }
+
+/* ── TABLES ── */
+.yurt-business table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+.yurt-business th {
+  background: var(--forge); color: var(--cream);
+  padding: 9px 13px; text-align: left;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.yurt-business td { padding: 9px 13px; border-bottom: 1px solid var(--shadow); vertical-align: top; }
+.yurt-business tr:nth-child(even) td { background: rgba(201,160,48,0.05); }
+.yurt-business td strong { color: var(--forge); }
+
+/* ── CALLOUTS ── */
+.yurt-business .callout {
+  background: rgba(201,160,48,0.1);
+  border-left: 4px solid var(--gold);
+  padding: 16px 20px; margin: 20px 0;
+  border-radius: 0 6px 6px 0; font-size: 15px;
+}
+.yurt-business .callout.green {
+  background: rgba(74,106,58,0.08);
+  border-left-color: var(--moss);
+}
+.yurt-business .callout.blue {
+  background: rgba(58,106,138,0.08);
+  border-left-color: var(--sky);
+}
+.yurt-business .callout.red {
+  background: rgba(168,64,32,0.08);
+  border-left-color: var(--rust);
+}
+.yurt-business .callout strong {
+  display: block; font-family: 'Courier New', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--bronze); margin-bottom: 5px;
+}
+.yurt-business .callout.green strong { color: var(--moss); }
+.yurt-business .callout.blue strong { color: var(--sky); }
+.yurt-business .callout.red strong { color: var(--rust); }
+
+/* ── DIAGRAMS ── */
+.yurt-business .diagram {
+  background: var(--offwhite);
+  border: 1px solid var(--canvas);
+  border-radius: 8px; padding: 28px;
+  margin: 26px 0; overflow-x: auto;
+}
+.yurt-business .diagram-title {
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--bronze); margin-bottom: 18px; text-align: center;
+}
+
+/* ── EQUIPMENT CARDS ── */
+.yurt-business .equip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin: 18px 0;
+}
+.yurt-business .equip-card {
+  background: var(--offwhite);
+  border: 1px solid var(--canvas);
+  border-radius: 6px; overflow: hidden;
+}
+.yurt-business .equip-card-head {
+  background: var(--iron); color: var(--cream);
+  padding: 12px 16px;
+}
+.yurt-business .equip-card-head h5 {
+  font-size: 14px; font-weight: normal; margin-bottom: 2px;
+}
+.yurt-business .equip-card-head .price {
+  font-family: 'Courier New', monospace; font-size: 12px;
+  color: var(--straw);
+}
+.yurt-business .equip-card-body { padding: 14px 16px; }
+.yurt-business .equip-card-body p { font-size: 13px; color: #444; margin: 0 0 6px; line-height: 1.5; }
+.yurt-business .equip-card-body a {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--sky);
+}
+.yurt-business .equip-tier {
+  display: inline-block;
+  font-family: 'Courier New', monospace; font-size: 9px;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 10px; margin-bottom: 8px;
+}
+.yurt-business .tier-essential { background: var(--rust); color: white; }
+.yurt-business .tier-important { background: var(--bronze); color: white; }
+.yurt-business .tier-optional  { background: var(--moss); color: white; }
+
+/* ── SOURCE CARDS ── */
+.yurt-business .source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px; margin: 18px 0;
+}
+.yurt-business .source-card {
+  background: var(--offwhite);
+  border: 1px solid var(--canvas);
+  border-radius: 6px; padding: 16px;
+}
+.yurt-business .source-card h5 { font-size: 13px; font-weight: bold; color: var(--forge); margin-bottom: 4px; }
+.yurt-business .source-card p { font-size: 13px; color: #555; margin: 0 0 6px; line-height: 1.4; }
+.yurt-business .source-card a {
+  font-family: 'Courier New', monospace; font-size: 11px; color: var(--sky);
+}
+
+/* ── COST SUMMARY ── */
+.yurt-business .cost-section { margin: 20px 0; }
+.yurt-business .cost-group {
+  background: var(--offwhite);
+  border: 1px solid var(--canvas);
+  border-radius: 6px; overflow: hidden; margin-bottom: 12px;
+}
+.yurt-business .cost-group-head {
+  background: var(--iron); color: var(--cream);
+  padding: 8px 16px;
+  font-family: 'Courier New', monospace; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  display: flex; justify-content: space-between;
+}
+.yurt-business .cost-group-head span:last-child { color: var(--straw); }
+
+.yurt-business .cost-total {
+  background: var(--forge); color: var(--cream);
+  padding: 18px 20px; border-radius: 6px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 16px;
+}
+.yurt-business .cost-total-label {
+  font-family: 'Courier New', monospace; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--canvas);
+}
+.yurt-business .cost-total-val { font-size: 28px; color: var(--straw); }
+
+.yurt-business ul.list { padding-left: 20px; margin-bottom: 14px; }
+.yurt-business ul.list li { margin-bottom: 5px; font-size: 15px; }
+
+.yurt-business .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 18px 0; }
+
+@media (max-width: 680px) {
+  .yurt-business .cover { padding: 44px 24px; }
+  .yurt-business .cover h1 { font-size: 32px; }
+  .yurt-business .toc { padding: 24px; grid-template-columns: 1fr; }
+  .yurt-business .wrap { padding: 0 20px 60px; }
+  .yurt-business .two-col { grid-template-columns: 1fr; }
+  .yurt-business .cover-kpis { grid-template-columns: 1fr 1fr; }
+}

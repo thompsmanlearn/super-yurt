@@ -27,6 +27,12 @@ const sections = [
     status: "Live",
   },
   {
+    href: "/yurt-business",
+    title: "Starting a Yurt Building Business",
+    description: "Wholesale material sourcing, production equipment, shop setup, and startup costs for a yurt manufacturing operation.",
+    status: "Live",
+  },
+  {
     href: "/general",
     title: "General",
     description: "Site selection, structure, insulation, and everything else that doesn't fit a dedicated section.",
