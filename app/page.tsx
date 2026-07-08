@@ -9,6 +9,12 @@ const sections = [
     status: "Live",
   },
   {
+    href: "/fresh-water",
+    title: "Fresh Water System",
+    description: "Trailer-hauled storage, rainwater collection, solar water heating, and propane backup.",
+    status: "Live",
+  },
+  {
     href: "/off-grid-power",
     title: "Off-Grid Power",
     description: "Solar, battery, and generator systems sized for yurt living.",

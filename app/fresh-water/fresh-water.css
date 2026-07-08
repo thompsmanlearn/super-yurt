@@ -1,0 +1,250 @@
+/* Scoped styles for Super Yurt field guide pages.
+   All selectors prefixed with .fresh-water to avoid polluting Tailwind. */
+
+.fresh-water {
+  --deep:    #1a2e3b;
+  --slate:   #2e4a5a;
+  --water:   #3a7ca8;
+  --flow:    #5aafd4;
+  --mist:    #a8cfe0;
+  --sand:    #c9a96e;
+  --cream:   #f4f0e8;
+  --offwhite:#fafaf7;
+  --ink:     #111e28;
+  --rain:    #6ab0cc;
+  --moss:    #4e7a5a;
+  --rust:    #b84a28;
+  --shadow:  rgba(26,46,59,0.08);
+  font-family: 'Georgia', serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 16px;
+}
+
+.fresh-water * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── COVER ── */
+.fresh-water .cover {
+  background: var(--deep);
+  color: var(--cream);
+  padding: 80px 64px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.fresh-water .cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(58,124,168,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(90,175,212,0.15) 0%, transparent 50%);
+}
+.fresh-water .cover::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(90deg, var(--water), var(--flow), var(--rain), var(--moss), var(--water));
+}
+.fresh-water .cover-tag {
+  font-family: 'Courier New', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--mist); margin-bottom: 20px; position: relative;
+}
+.fresh-water .cover h1 {
+  font-size: 50px; font-weight: normal; line-height: 1.1;
+  max-width: 700px; margin-bottom: 16px; position: relative;
+}
+.fresh-water .cover h1 em { font-style: italic; color: var(--flow); }
+.fresh-water .cover-sub {
+  font-style: italic; font-size: 18px;
+  color: rgba(244,240,232,0.6); max-width: 540px;
+  margin-bottom: 40px; position: relative;
+}
+.fresh-water .cover-stats {
+  display: flex; gap: 32px; flex-wrap: wrap; position: relative;
+}
+.fresh-water .stat {
+  border-left: 2px solid var(--flow);
+  padding-left: 14px;
+}
+.fresh-water .stat-num {
+  font-size: 28px; color: var(--flow);
+  font-family: 'Courier New', monospace; line-height: 1;
+}
+.fresh-water .stat-label {
+  font-size: 11px; color: var(--mist);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ── TOC ── */
+.fresh-water .toc {
+  background: var(--slate);
+  padding: 32px 64px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 4px 28px;
+}
+.fresh-water .toc-head {
+  grid-column: 1/-1;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--mist); margin-bottom: 10px;
+}
+.fresh-water .toc a {
+  display: block; padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  color: rgba(244,240,232,0.7); text-decoration: none;
+  font-size: 13px; transition: color .15s;
+}
+.fresh-water .toc a:hover { color: var(--flow); }
+.fresh-water .toc a span {
+  color: var(--flow); font-family: 'Courier New', monospace;
+  font-size: 10px; margin-right: 8px;
+}
+
+/* ── LAYOUT ── */
+.fresh-water .wrap { max-width: 980px; margin: 0 auto; padding: 0 48px 100px; }
+
+.fresh-water .section { padding: 58px 0 36px; border-bottom: 1px solid var(--shadow); }
+.fresh-water .section:last-child { border-bottom: none; }
+
+.fresh-water .section-tag {
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--water); margin-bottom: 8px;
+}
+
+.fresh-water h2 { font-size: 32px; font-weight: normal; color: var(--deep); margin-bottom: 16px; }
+.fresh-water h3 {
+  font-size: 20px; font-weight: normal; color: var(--slate);
+  margin: 30px 0 10px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--mist);
+}
+.fresh-water h4 {
+  font-size: 12px; font-weight: bold; letter-spacing: 1.5px;
+  text-transform: uppercase; font-family: 'Courier New', monospace;
+  color: var(--slate); margin: 20px 0 8px;
+}
+.fresh-water p { margin-bottom: 14px; }
+.fresh-water .lead { font-size: 19px; font-style: italic; color: var(--slate); margin-bottom: 22px; }
+.fresh-water strong { color: var(--deep); }
+
+/* ── TABLES ── */
+.fresh-water table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13.5px; }
+.fresh-water th {
+  background: var(--deep); color: var(--cream);
+  padding: 9px 13px; text-align: left;
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.fresh-water td { padding: 9px 13px; border-bottom: 1px solid var(--shadow); vertical-align: top; }
+.fresh-water tr:nth-child(even) td { background: rgba(58,124,168,0.05); }
+
+/* ── CALLOUTS ── */
+.fresh-water .callout {
+  background: rgba(58,124,168,0.08);
+  border-left: 4px solid var(--water);
+  padding: 16px 20px; margin: 20px 0;
+  border-radius: 0 6px 6px 0; font-size: 15px;
+}
+.fresh-water .callout.green {
+  background: rgba(78,122,90,0.08);
+  border-left-color: var(--moss);
+}
+.fresh-water .callout.amber {
+  background: rgba(201,169,110,0.12);
+  border-left-color: var(--sand);
+}
+.fresh-water .callout strong {
+  display: block; font-family: 'Courier New', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--water); margin-bottom: 5px;
+}
+.fresh-water .callout.green strong { color: var(--moss); }
+.fresh-water .callout.amber strong { color: #8b6820; }
+
+/* ── DIAGRAM WRAPPERS ── */
+.fresh-water .diagram {
+  background: var(--offwhite);
+  border: 1px solid var(--mist);
+  border-radius: 8px; padding: 28px;
+  margin: 26px 0; overflow-x: auto;
+}
+.fresh-water .diagram-title {
+  font-family: 'Courier New', monospace; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--slate); margin-bottom: 18px; text-align: center;
+}
+
+/* ── INTERVAL TABLE ── */
+.fresh-water .interval-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin: 20px 0;
+}
+.fresh-water .interval-card {
+  background: var(--offwhite);
+  border: 1px solid var(--mist);
+  border-radius: 6px; padding: 18px; text-align: center;
+}
+.fresh-water .interval-card .days {
+  font-size: 34px; color: var(--water);
+  font-family: 'Courier New', monospace; line-height: 1;
+}
+.fresh-water .interval-card .days-unit {
+  font-size: 11px; color: var(--slate);
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.fresh-water .interval-card .days-note {
+  font-size: 12px; color: #555; margin-top: 6px; line-height: 1.4;
+}
+
+/* ── SOURCE CARDS ── */
+.fresh-water .source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px; margin: 18px 0;
+}
+.fresh-water .source-card {
+  background: var(--offwhite);
+  border: 1px solid var(--mist);
+  border-radius: 6px; padding: 16px;
+}
+.fresh-water .source-card h5 { font-size: 13px; font-weight: bold; color: var(--deep); margin-bottom: 4px; }
+.fresh-water .source-card p { font-size: 13px; color: #555; margin: 0 0 6px; line-height: 1.4; }
+.fresh-water .source-card a {
+  font-family: 'Courier New', monospace; font-size: 11px;
+  color: var(--water); text-decoration: none;
+}
+
+/* ── COST SUMMARY ── */
+.fresh-water .cost-total {
+  background: var(--deep); color: var(--cream);
+  padding: 16px 20px; border-radius: 6px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 4px;
+}
+.fresh-water .cost-total span:first-child {
+  font-family: 'Courier New', monospace; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--mist);
+}
+.fresh-water .cost-total span:last-child { font-size: 22px; color: var(--flow); }
+
+/* ── TWO COL ── */
+.fresh-water .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 18px 0; }
+
+.fresh-water ul.list { padding-left: 20px; margin-bottom: 14px; }
+.fresh-water ul.list li { margin-bottom: 5px; font-size: 15px; }
+
+@media (max-width: 680px) {
+  .fresh-water .cover { padding: 44px 24px; }
+  .fresh-water .cover h1 { font-size: 32px; }
+  .fresh-water .cover-stats { gap: 20px; }
+  .fresh-water .toc { padding: 24px; grid-template-columns: 1fr; }
+  .fresh-water .wrap { padding: 0 20px 60px; }
+  .fresh-water .two-col { grid-template-columns: 1fr; }
+  .fresh-water .interval-grid { grid-template-columns: 1fr 1fr; }
+}
